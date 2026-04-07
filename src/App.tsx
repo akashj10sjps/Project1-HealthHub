@@ -175,7 +175,7 @@ function LoginScreen({ onLogin, onBack }: { onLogin: (role: string) => void, onB
         
         <div className="text-center mb-8 mt-4">
           <h1 className="text-3xl font-heading font-bold mb-2 flex items-center justify-center gap-2">
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-400 to-violet-500 flex items-center justify-center animate-pulse">
+            <span className="w-8 h-8 rounded-lg flex items-center justify-center animate-pulse" style={{ background: 'var(--gradient-hero)' }}>
               <span className="w-3 h-3 bg-white rounded-full"></span>
             </span>
             HealthHub
@@ -195,9 +195,10 @@ function LoginScreen({ onLogin, onBack }: { onLogin: (role: string) => void, onB
                   className={cn(
                     "px-4 py-2 rounded-full text-sm font-medium transition-all duration-300",
                     selectedRole === role.id 
-                      ? "bg-teal-400 text-navy-900 shadow-[0_0_15px_rgba(0,212,170,0.4)]" 
+                      ? "text-white shadow-[0_0_15px_rgba(108,99,255,0.4)]" 
                       : "bg-white/5 text-white/70 hover:bg-white/10 border border-white/5"
                   )}
+                  style={selectedRole === role.id ? { background: 'var(--gradient-hero)' } : {}}
                 >
                   {role.label}
                 </button>
@@ -212,11 +213,11 @@ function LoginScreen({ onLogin, onBack }: { onLogin: (role: string) => void, onB
                 id="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="peer w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-2 text-white focus:outline-none focus:border-teal-400 transition-colors"
+                className="peer w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-2 text-white focus:outline-none focus:border-[#6C63FF] transition-colors"
                 placeholder=" "
                 required
               />
-              <label htmlFor="email" className="absolute left-4 top-4 text-white/50 text-sm transition-all peer-focus:text-xs peer-focus:top-2 peer-focus:text-teal-400 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:top-2">
+              <label htmlFor="email" className="absolute left-4 top-4 text-white/50 text-sm transition-all peer-focus:text-xs peer-focus:top-2 peer-focus:text-[#6C63FF] peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:top-2">
                 Email Address
               </label>
             </div>
@@ -226,11 +227,11 @@ function LoginScreen({ onLogin, onBack }: { onLogin: (role: string) => void, onB
                 id="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="peer w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-2 text-white focus:outline-none focus:border-teal-400 transition-colors"
+                className="peer w-full bg-white/5 border border-white/10 rounded-xl px-4 pt-6 pb-2 text-white focus:outline-none focus:border-[#6C63FF] transition-colors"
                 placeholder=" "
                 required
               />
-              <label htmlFor="password" className="absolute left-4 top-4 text-white/50 text-sm transition-all peer-focus:text-xs peer-focus:top-2 peer-focus:text-teal-400 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:top-2">
+              <label htmlFor="password" className="absolute left-4 top-4 text-white/50 text-sm transition-all peer-focus:text-xs peer-focus:top-2 peer-focus:text-[#6C63FF] peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:top-2">
                 Password
               </label>
             </div>
@@ -238,7 +239,8 @@ function LoginScreen({ onLogin, onBack }: { onLogin: (role: string) => void, onB
 
           <button 
             type="submit"
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-400 to-teal-500 text-navy-900 font-bold font-heading relative overflow-hidden group"
+            className="w-full py-3 rounded-xl text-white font-bold font-heading relative overflow-hidden group"
+            style={{ background: 'var(--gradient-hero)', boxShadow: '0 4px 15px rgba(108, 99, 255, 0.3)' }}
           >
             <span className="relative z-10">Sign In</span>
             <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></div>
@@ -247,7 +249,7 @@ function LoginScreen({ onLogin, onBack }: { onLogin: (role: string) => void, onB
 
         <div className="mt-8 text-center">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-white/50">
-            <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-pulse"></span>
             Powered by multi-clinic tenancy
           </span>
         </div>

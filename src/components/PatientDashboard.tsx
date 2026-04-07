@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MOCK_USER, MOCK_APPOINTMENTS, MOCK_PRESCRIPTIONS } from '../lib/mockData';
-import { Calendar, Clock, Video, FileText, Activity, MapPin, Phone, X, ShieldAlert, Loader2, Navigation } from 'lucide-react';
+import { Calendar, Clock, Video, FileText, Activity, MapPin, Phone, X, ShieldAlert, Loader2, Navigation, CheckCircle } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { format } from 'date-fns';
 import { GoogleGenAI } from '@google/genai';
@@ -869,7 +869,7 @@ function BookingModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
     setIsConfirming(true);
     setTimeout(() => {
       setIsConfirming(false);
-      onClose();
+      setStep(4);
     }, 1500);
   };
 
@@ -907,17 +907,19 @@ function BookingModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
             
             <div className="p-6 overflow-y-auto flex-1">
               {/* Step indicator */}
-              <div className="flex items-center justify-between mb-8 relative">
-                <div className="absolute left-0 right-0 top-1/2 h-0.5 bg-white/10 -z-10"></div>
-                {[1, 2, 3].map(s => (
-                  <div key={s} className={cn(
-                    "w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors",
-                    step >= s ? "bg-teal-500 text-navy-900" : "bg-navy-800 border border-white/20 text-white/50"
-                  )}>
-                    {s}
-                  </div>
-                ))}
-              </div>
+              {step < 4 && (
+                <div className="flex items-center justify-between mb-8 relative">
+                  <div className="absolute left-0 right-0 top-1/2 h-0.5 bg-white/10 -z-10"></div>
+                  {[1, 2, 3].map(s => (
+                    <div key={s} className={cn(
+                      "w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors",
+                      step >= s ? "bg-teal-500 text-navy-900" : "bg-navy-800 border border-white/20 text-white/50"
+                    )}>
+                      {s}
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {step === 1 && (
                 <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
@@ -993,6 +995,38 @@ function BookingModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
                     ) : (
                       'Confirm Booking'
                     )}
+                  </button>
+                </motion.div>
+              )}
+
+              {step === 4 && (
+                <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-4">
+                  <div className="w-16 h-16 rounded-full bg-teal-500/20 flex items-center justify-center mx-auto mb-6">
+                    <CheckCircle className="w-8 h-8 text-teal-400" />
+                  </div>
+                  <h4 className="text-2xl font-bold mb-2">Booking Confirmed!</h4>
+                  <p className="text-white/70 mb-8">Your appointment has been successfully scheduled.</p>
+                  
+                  <div className="bg-white/5 border border-white/10 rounded-2xl p-6 text-left mb-8 space-y-4">
+                    <div>
+                      <p className="text-xs text-white/50 uppercase tracking-wider mb-1">Clinic</p>
+                      <p className="font-medium text-white">{clinic}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-white/50 uppercase tracking-wider mb-1">Doctor</p>
+                      <p className="font-medium text-white">{doctor}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-white/50 uppercase tracking-wider mb-1">Date &amp; Time</p>
+                      <p className="font-medium text-white">{slot}</p>
+                    </div>
+                  </div>
+
+                  <button 
+                    onClick={onClose}
+                    className="w-full p-4 rounded-xl bg-teal-500 text-navy-900 font-bold hover:bg-teal-400 transition-all"
+                  >
+                    Done
                   </button>
                 </motion.div>
               )}

@@ -120,7 +120,6 @@ export default function LandingPage({ onSignIn }: LandingPageProps) {
           <nav className="landing-nav-links">
             <a href="#features">Features</a>
             <a href="#how-it-works">How it Works</a>
-            <a href="#testimonials">Testimonials</a>
             <a href="#pricing">Pricing</a>
           </nav>
           <div className="landing-nav-actions">
@@ -154,7 +153,7 @@ export default function LandingPage({ onSignIn }: LandingPageProps) {
           
           <div className="landing-hero-ctas landing-fade-up landing-delay-2">
             <button className="landing-btn landing-btn-primary" onClick={onSignIn}>Start Free Trial</button>
-            <button className="landing-btn landing-btn-ghost">Book a Demo</button>
+            <button className="landing-btn landing-btn-ghost" onClick={onSignIn}>Book a Demo</button>
           </div>
           
           <div className="landing-social-proof landing-fade-up landing-delay-3">
@@ -344,7 +343,7 @@ export default function LandingPage({ onSignIn }: LandingPageProps) {
                 <li><Zap /> Dedicated success manager</li>
                 <li><Zap /> SLA guarantees</li>
               </ul>
-              <button className="landing-btn landing-btn-ghost">Contact Sales</button>
+              <button className="landing-btn landing-btn-ghost" onClick={onSignIn}>Contact Sales</button>
             </div>
           </div>
         </div>
@@ -416,7 +415,7 @@ export default function LandingPage({ onSignIn }: LandingPageProps) {
           </div>
           <div className="landing-footer-bottom">
             <p>&copy; 2026 HealthHub Inc. All rights reserved.</p>
-            <p>Built with ❤️ on Netlify</p>
+            <p>Built with ❤️</p>
           </div>
         </div>
       </footer>
