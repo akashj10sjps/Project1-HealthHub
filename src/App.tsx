@@ -195,7 +195,7 @@ function LoginScreen({ onLogin, onBack }: { onLogin: (role: string) => void, onB
                   className={cn(
                     "px-4 py-2 rounded-full text-sm font-medium transition-all duration-300",
                     selectedRole === role.id 
-                      ? "text-white shadow-[0_0_15px_rgba(108,99,255,0.4)]" 
+                      ? "text-white shadow-[0_0_15px_rgba(108,99,255,0.2)]" 
                       : "bg-white/5 text-white/70 hover:bg-white/10 border border-white/5"
                   )}
                   style={selectedRole === role.id ? { background: 'var(--gradient-hero)' } : {}}
@@ -240,7 +240,7 @@ function LoginScreen({ onLogin, onBack }: { onLogin: (role: string) => void, onB
           <button 
             type="submit"
             className="w-full py-3 rounded-xl text-white font-bold font-heading relative overflow-hidden group"
-            style={{ background: 'var(--gradient-hero)', boxShadow: '0 4px 15px rgba(108, 99, 255, 0.3)' }}
+            style={{ background: 'var(--gradient-hero)', boxShadow: '0 4px 15px rgba(108, 99, 255, 0.2)' }}
           >
             <span className="relative z-10">Sign In</span>
             <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></div>
