@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ROLES, MOCK_USER } from './lib/mockData';
 import { cn } from './lib/utils';
-import { LogOut, Bell, User } from 'lucide-react';
-import CustomCursor from './components/CustomCursor';
+import { LogOut, Bell, User, Activity, Shield, Zap, Users, Globe, Lock } from 'lucide-react';
+import LandingPage from './components/LandingPage';
 
 // Dashboards
 import PatientDashboard from './components/PatientDashboard';
@@ -14,6 +14,7 @@ import AdminDashboard from './components/AdminDashboard';
 
 export default function App() {
   const [currentRole, setCurrentRole] = useState<string | null>(null);
+  const [showLogin, setShowLogin] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -28,11 +29,13 @@ export default function App() {
   const handleLogin = (role: string) => {
     localStorage.setItem('healthhub_role', role);
     setCurrentRole(role);
+    setShowLogin(false);
   };
 
   const handleLogout = () => {
     localStorage.removeItem('healthhub_role');
     setCurrentRole(null);
+    setShowLogin(false);
   };
 
   if (isLoading) {
@@ -44,8 +47,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-navy-900 relative overflow-hidden text-white font-sans">
-      <CustomCursor />
+    <div className="min-h-screen bg-navy-900 relative overflow-x-hidden text-white font-sans">
       {/* Ambient Background */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div className="absolute inset-0 dot-grid opacity-30"></div>
@@ -57,7 +59,79 @@ export default function App() {
       <div className="relative z-10 min-h-screen flex flex-col">
         <AnimatePresence mode="wait">
           {!currentRole ? (
-            <LoginScreen key="login" onLogin={handleLogin} />
+            !showLogin ? (
+              <motion.div
+                key="landing"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="flex-1 flex flex-col"
+              >
+                <LandingPage onSignIn={() => setShowLogin(true)} />
+                
+                {/* Features Section moved to App.tsx */}
+                <section id="features" className="py-24 relative z-20 bg-navy-900/80 backdrop-blur-xl border-y border-white/5">
+                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center max-w-3xl mx-auto mb-16">
+                      <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Everything you need. Nothing you don't.</h2>
+                      <p className="text-white/60 text-lg">A carefully crafted suite of tools designed to get out of your way.</p>
+                    </div>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <div className="glass-panel p-8 rounded-2xl hover:bg-white/5 transition-colors border border-white/10">
+                        <div className="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center mb-6">
+                          <Activity className="w-6 h-6" />
+                        </div>
+                        <h3 className="text-xl font-bold mb-3">Real-time Analytics</h3>
+                        <p className="text-white/60">Monitor clinic performance, patient flow, and revenue metrics instantly.</p>
+                      </div>
+                      
+                      <div className="glass-panel p-8 rounded-2xl hover:bg-white/5 transition-colors border border-white/10">
+                        <div className="w-12 h-12 rounded-xl bg-violet-500/20 text-violet-400 flex items-center justify-center mb-6">
+                          <Shield className="w-6 h-6" />
+                        </div>
+                        <h3 className="text-xl font-bold mb-3">Bank-grade Security</h3>
+                        <p className="text-white/60">HIPAA compliant by default. Your data is encrypted at rest and in transit.</p>
+                      </div>
+                      
+                      <div className="glass-panel p-8 rounded-2xl hover:bg-white/5 transition-colors border border-white/10">
+                        <div className="w-12 h-12 rounded-xl bg-coral-500/20 text-coral-400 flex items-center justify-center mb-6">
+                          <Zap className="w-6 h-6" />
+                        </div>
+                        <h3 className="text-xl font-bold mb-3">Lightning Fast</h3>
+                        <p className="text-white/60">Built on modern edge infrastructure for sub-100ms response times globally.</p>
+                      </div>
+                      
+                      <div className="glass-panel p-8 rounded-2xl hover:bg-white/5 transition-colors border border-white/10">
+                        <div className="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-6">
+                          <Users className="w-6 h-6" />
+                        </div>
+                        <h3 className="text-xl font-bold mb-3">Multi-tenant Architecture</h3>
+                        <p className="text-white/60">Manage multiple clinics, roles, and permissions from a single dashboard.</p>
+                      </div>
+                      
+                      <div className="glass-panel p-8 rounded-2xl hover:bg-white/5 transition-colors border border-white/10">
+                        <div className="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center mb-6">
+                          <Globe className="w-6 h-6" />
+                        </div>
+                        <h3 className="text-xl font-bold mb-3">Telehealth Native</h3>
+                        <p className="text-white/60">Integrated high-definition video consultations with zero setup required.</p>
+                      </div>
+                      
+                      <div className="glass-panel p-8 rounded-2xl hover:bg-white/5 transition-colors border border-white/10">
+                        <div className="w-12 h-12 rounded-xl bg-violet-500/20 text-violet-400 flex items-center justify-center mb-6">
+                          <Lock className="w-6 h-6" />
+                        </div>
+                        <h3 className="text-xl font-bold mb-3">Smart Prescriptions</h3>
+                        <p className="text-white/60">Automated drug interaction checks and direct pharmacy routing.</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </motion.div>
+            ) : (
+              <LoginScreen key="login" onLogin={handleLogin} onBack={() => setShowLogin(false)} />
+            )
           ) : (
             <DashboardLayout key="dashboard" role={currentRole} onLogout={handleLogout}>
               {currentRole === 'patient' && <PatientDashboard />}
@@ -73,7 +147,7 @@ export default function App() {
   );
 }
 
-function LoginScreen({ onLogin }: { onLogin: (role: string) => void }) {
+function LoginScreen({ onLogin, onBack }: { onLogin: (role: string) => void, onBack: () => void }) {
   const [selectedRole, setSelectedRole] = useState('patient');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -91,9 +165,15 @@ function LoginScreen({ onLogin }: { onLogin: (role: string) => void }) {
       className="flex-1 flex items-center justify-center p-4"
     >
       <div className="glass-panel w-full max-w-md p-8 rounded-3xl relative overflow-hidden">
+        <button 
+          onClick={onBack}
+          className="absolute top-4 left-4 text-white/50 hover:text-white transition-colors text-sm flex items-center gap-1"
+        >
+          &larr; Back
+        </button>
         <div className="absolute top-0 left-0 w-full h-1 shimmer-bg"></div>
         
-        <div className="text-center mb-8">
+        <div className="text-center mb-8 mt-4">
           <h1 className="text-3xl font-heading font-bold mb-2 flex items-center justify-center gap-2">
             <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-400 to-violet-500 flex items-center justify-center animate-pulse">
               <span className="w-3 h-3 bg-white rounded-full"></span>
