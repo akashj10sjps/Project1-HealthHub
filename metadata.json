@@ -1,0 +1,7 @@
+{
+  "name": "HealthHub",
+  "description": "Multi-Clinic Digital Health Platform",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

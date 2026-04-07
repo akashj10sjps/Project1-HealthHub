@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Sora", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-900: #0a0f1e;
+  --color-navy-800: #111827;
+  --color-teal-400: #00d4aa;
+  --color-teal-500: #00b38f;
+  --color-violet-400: #7c5cbf;
+  --color-violet-500: #6648a3;
+  --color-coral-400: #ff6b6b;
+  --color-coral-500: #fa5252;
+
+  --color-glass-light: rgba(255, 255, 255, 0.12);
+  --color-glass-base: rgba(255, 255, 255, 0.07);
+  --color-glass-dark: rgba(0, 0, 0, 0.2);
+}
+
+@layer base {
+  body {
+    @apply bg-navy-900 text-white font-sans antialiased overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  button, 
+  [role="button"],
+  a,
+  .clickable-card {
+    @apply active:scale-[0.97] active:opacity-90 transition-all duration-150;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-glass-base backdrop-blur-[20px] border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)];
+  }
+  
+  .glass-panel-hover {
+    @apply hover:bg-glass-light transition-all duration-300;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-violet-400;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+.orb-1 {
+  animation: float 15s ease-in-out infinite;
+}
+.orb-2 {
+  animation: float 18s ease-in-out infinite reverse;
+}
+.orb-3 {
+  animation: float 20s ease-in-out infinite 2s;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
